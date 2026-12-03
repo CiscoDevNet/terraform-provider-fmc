@@ -373,10 +373,10 @@ func (r *GroupPolicyResource) Schema(ctx context.Context, req resource.SchemaReq
 				},
 			},
 			"maximum_connection_time": schema.Int64Attribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Maximum user connection time in minutes.").AddIntegerRangeDescription(1, 4473924).String,
+				MarkdownDescription: helpers.NewAttributeDescription("Maximum user connection time in minutes.").AddIntegerRangeDescription(0, 4473924).String,
 				Optional:            true,
 				Validators: []validator.Int64{
-					int64validator.Between(1, 4473924),
+					int64validator.Between(0, 4473924),
 				},
 			},
 			"maximum_connection_time_alert_interval": schema.Int64Attribute{

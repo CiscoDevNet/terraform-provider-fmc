@@ -1,3 +1,16 @@
+## Unreleased
+
+- (Enhancement) Add support for `fmc_qos_policy`
+- (Enhancement) Add support for `fmc_device_policy_based_route`
+- (Enhancement) Add support for `fmc_decryption_policy`
+- (Enhancement) `fmc_access_control_policy`: Add `decryption_policy_id`
+- (Enhancement) `fmc_access_control_policy_logging`: Add `send_to_splunk`
+- (Enhancement) Add support for `fmc_access_control_policy_security_intelligence`
+- (Fix) `fmc_group_policy`: `maximum_connection_time` accepts 0 (unlimited), the value the FMC returns when it is not set
+- (Fix) `fmc_single_sign_on_server`: `request_timeout` accepts 0, the value the FMC returns when it is not set
+- (Fix) `fmc_vpn_s2s_ipsec_settings`: `lifetime_size` accepts 0, the value the FMC returns when it is not set
+- (Enhancement) `fmc_access_control_policy`, `fmc_access_rule`, `fmc_access_rules`, `fmc_qos_policy`: Add `search` to `application_filters`. Without it, search based application filters were read as empty and lost on the next update
+
 ## 2.8.0
 
 - (Enhancement) Add support for `fmc_access_control_policy_logging`

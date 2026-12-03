@@ -129,11 +129,11 @@ func (r *SingleSignOnServerResource) Schema(ctx context.Context, req resource.Sc
 				},
 			},
 			"request_timeout": schema.Int64Attribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Specify the SAML assertion validity duration (in seconds) for the users to complete the single sign-on request.").AddIntegerRangeDescription(1, 7200).AddDefaultValueDescription("300").String,
+				MarkdownDescription: helpers.NewAttributeDescription("Specify the SAML assertion validity duration (in seconds) for the users to complete the single sign-on request.").AddIntegerRangeDescription(0, 7200).AddDefaultValueDescription("300").String,
 				Optional:            true,
 				Computed:            true,
 				Validators: []validator.Int64{
-					int64validator.Between(1, 7200),
+					int64validator.Between(0, 7200),
 				},
 				Default: int64default.StaticInt64(300),
 			},

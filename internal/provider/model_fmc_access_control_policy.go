@@ -57,6 +57,7 @@ type AccessControlPolicy struct {
 	DefaultActionIntrusionPolicyId  types.String                    `tfsdk:"default_action_intrusion_policy_id"`
 	DefaultActionVariableSetId      types.String                    `tfsdk:"default_action_variable_set_id"`
 	PrefilterPolicyId               types.String                    `tfsdk:"prefilter_policy_id"`
+	DecryptionPolicyId              types.String                    `tfsdk:"decryption_policy_id"`
 	ManageCategories                types.Bool                      `tfsdk:"manage_categories"`
 	Categories                      []AccessControlPolicyCategories `tfsdk:"categories"`
 	ManageRules                     types.Bool                      `tfsdk:"manage_rules"`
@@ -197,6 +198,7 @@ type AccessControlPolicyRulesApplicationFilterObjects struct {
 	Id types.String `tfsdk:"id"`
 }
 type AccessControlPolicyRulesApplicationFilters struct {
+	Search             types.String                                                   `tfsdk:"search"`
 	Types              []AccessControlPolicyRulesApplicationFiltersTypes              `tfsdk:"types"`
 	Risks              []AccessControlPolicyRulesApplicationFiltersRisks              `tfsdk:"risks"`
 	BusinessRelevances []AccessControlPolicyRulesApplicationFiltersBusinessRelevances `tfsdk:"business_relevances"`
@@ -318,6 +320,9 @@ func (data AccessControlPolicy) toBody(ctx context.Context, state AccessControlP
 	}
 	if !data.PrefilterPolicyId.IsNull() {
 		body, _ = sjson.Set(body, "prefilterPolicySetting.id", data.PrefilterPolicyId.ValueString())
+	}
+	if !data.DecryptionPolicyId.IsNull() {
+		body, _ = sjson.Set(body, "decryptionPolicySetting.id", data.DecryptionPolicyId.ValueString())
 	}
 	if len(data.Categories) > 0 {
 		var categoriesBody strings.Builder
@@ -863,6 +868,9 @@ func (data AccessControlPolicy) toBody(ctx context.Context, state AccessControlP
 				applicationFiltersChildBody.WriteString("[")
 				for _, childItem := range item.ApplicationFilters {
 					itemChildBody := ""
+					if !childItem.Search.IsNull() {
+						itemChildBody, _ = sjson.Set(itemChildBody, "search", childItem.Search.ValueString())
+					}
 					if len(childItem.Types) > 0 {
 						var typesChildChildBody strings.Builder
 						typesChildChildBody.WriteString("[")
@@ -1088,6 +1096,11 @@ func (data *AccessControlPolicy) fromBody(ctx context.Context, res gjson.Result)
 		data.PrefilterPolicyId = types.StringValue(value.String())
 	} else {
 		data.PrefilterPolicyId = types.StringNull()
+	}
+	if value := res.Get("decryptionPolicySetting.id"); value.Exists() {
+		data.DecryptionPolicyId = types.StringValue(value.String())
+	} else {
+		data.DecryptionPolicyId = types.StringNull()
 	}
 	data.ManageCategories = types.BoolValue(true)
 	if value := res.Get("dummy_categories"); value.Exists() {
@@ -1593,6 +1606,11 @@ func (data *AccessControlPolicy) fromBody(ctx context.Context, res gjson.Result)
 				value.ForEach(func(k, res gjson.Result) bool {
 					parent := &data
 					data := AccessControlPolicyRulesApplicationFilters{}
+					if value := res.Get("search"); value.Exists() {
+						data.Search = types.StringValue(value.String())
+					} else {
+						data.Search = types.StringNull()
+					}
 					if value := res.Get("applicationTypes"); value.Exists() {
 						data.Types = make([]AccessControlPolicyRulesApplicationFiltersTypes, 0, int(value.Get("#").Int()))
 						value.ForEach(func(k, res gjson.Result) bool {
@@ -1795,6 +1813,11 @@ func (data *AccessControlPolicy) fromBodyPartial(ctx context.Context, res gjson.
 		data.PrefilterPolicyId = types.StringValue(value.String())
 	} else {
 		data.PrefilterPolicyId = types.StringNull()
+	}
+	if value := res.Get("decryptionPolicySetting.id"); value.Exists() && !data.DecryptionPolicyId.IsNull() {
+		data.DecryptionPolicyId = types.StringValue(value.String())
+	} else {
+		data.DecryptionPolicyId = types.StringNull()
 	}
 	categoriesArray := res.Get("dummy_categories").Array()
 	{
@@ -2964,6 +2987,11 @@ func (data *AccessControlPolicy) fromBodyPartial(ctx context.Context, res gjson.
 			parent := &data
 			data := (*parent).ApplicationFilters[i]
 			res := applicationFiltersArray[i]
+			if value := res.Get("search"); value.Exists() && !data.Search.IsNull() {
+				data.Search = types.StringValue(value.String())
+			} else {
+				data.Search = types.StringNull()
+			}
 			typesArray := res.Get("applicationTypes")
 			for i := 0; i < len(data.Types); i++ {
 				keys := [...]string{"id"}

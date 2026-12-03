@@ -539,6 +539,10 @@ func (r *AccessRulesResource) Schema(ctx context.Context, req resource.SchemaReq
 							Optional:            true,
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
+									"search": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Search string of the application filter (matches application names).").String,
+										Optional:            true,
+									},
 									"types": schema.SetNestedAttribute{
 										MarkdownDescription: helpers.NewAttributeDescription("Set of Application Types.").String,
 										Optional:            true,

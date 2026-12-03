@@ -163,6 +163,10 @@ func (r *AccessControlPolicyResource) Schema(ctx context.Context, req resource.S
 				MarkdownDescription: helpers.NewAttributeDescription("Id of the Prefilter Policy.").String,
 				Optional:            true,
 			},
+			"decryption_policy_id": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Id of the Decryption Policy.").String,
+				Optional:            true,
+			},
 			"manage_categories": schema.BoolAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Should this resource manage Access Policy Categories. For Data Sources this defaults to `false` (Categories are not read).").AddDefaultValueDescription("true").String,
 				Optional:            true,
@@ -640,6 +644,10 @@ func (r *AccessControlPolicyResource) Schema(ctx context.Context, req resource.S
 							Optional:            true,
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
+									"search": schema.StringAttribute{
+										MarkdownDescription: helpers.NewAttributeDescription("Search string of the application filter (matches application names).").String,
+										Optional:            true,
+									},
 									"types": schema.SetNestedAttribute{
 										MarkdownDescription: helpers.NewAttributeDescription("Set of Application Types.").String,
 										Optional:            true,
@@ -801,18 +809,23 @@ func (r *AccessControlPolicyResource) Create(ctx context.Context, req resource.C
 	}
 
 	// FMCBUG CSCwo61693 FMC API: Prefilter policies not assigned to newly created access policies
-	if !plan.PrefilterPolicyId.IsNull() &&
+	// The same applies to Decryption policies (observed on FMC 10.1.1): the POST ignores decryptionPolicySetting.
+	reassignPrefilter := !plan.PrefilterPolicyId.IsNull() &&
 		plan.PrefilterPolicyId.ValueString() != "" &&
 		read.Get("prefilterPolicySetting.id").Exists() &&
-		read.Get("prefilterPolicySetting.id").String() != plan.PrefilterPolicyId.ValueString() {
+		read.Get("prefilterPolicySetting.id").String() != plan.PrefilterPolicyId.ValueString()
+	reassignDecryption := !plan.DecryptionPolicyId.IsNull() &&
+		plan.DecryptionPolicyId.ValueString() != "" &&
+		read.Get("decryptionPolicySetting.id").String() != plan.DecryptionPolicyId.ValueString()
 
-		tflog.Debug(ctx, fmt.Sprintf("%s: Re-assigning prefilter policy due to FMCBUG CSCwo61693", plan.Id.ValueString()))
+	if reassignPrefilter || reassignDecryption {
+		tflog.Debug(ctx, fmt.Sprintf("%s: Re-assigning prefilter/decryption policy due to FMCBUG CSCwo61693", plan.Id.ValueString()))
 		putBody, _ := sjson.Set(body, "id", plan.Id.ValueString())
 		putBody, _ = sjson.Set(putBody, "defaultAction.id", read.Get("defaultAction.id").String())
 
 		res, err = r.client.Put(plan.getPath()+"/"+url.QueryEscape(plan.Id.ValueString()), putBody, reqMods...)
 		if err != nil {
-			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to update prefilter-policy (CSCwo61693), got error: %s, %s", err, res.String()))
+			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to update prefilter/decryption policy (CSCwo61693), got error: %s, %s", err, res.String()))
 			return
 		}
 

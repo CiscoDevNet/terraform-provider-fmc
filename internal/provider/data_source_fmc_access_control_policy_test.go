@@ -53,6 +53,7 @@ func TestAccDataSourceFmcAccessControlPolicy(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("data.fmc_access_control_policy.test", "rules.0.log_connection_begin", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.fmc_access_control_policy.test", "rules.0.log_connection_end", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.fmc_access_control_policy.test", "rules.0.send_events_to_fmc", "true"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.fmc_access_control_policy.test", "rules.0.application_filters.0.search", "Azure"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.fmc_access_control_policy.test", "rules.0.application_filters.0.types.0.id", "WEBAPP"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.fmc_access_control_policy.test", "rules.0.application_filters.0.risks.0.id", "VERY_LOW"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.fmc_access_control_policy.test", "rules.0.application_filters.0.business_relevances.0.id", "LOW"))
@@ -168,6 +169,7 @@ func testAccDataSourceFmcAccessControlPolicyConfig() string {
 	config += `		send_events_to_fmc = true` + "\n"
 	config += `		description = ""` + "\n"
 	config += `		application_filters = [{` + "\n"
+	config += `			search = "Azure"` + "\n"
 	config += `			types = [{` + "\n"
 	config += `				id = "WEBAPP"` + "\n"
 	config += `			}]` + "\n"
@@ -253,6 +255,7 @@ func testAccNamedDataSourceFmcAccessControlPolicyConfig() string {
 	config += `		send_events_to_fmc = true` + "\n"
 	config += `		description = ""` + "\n"
 	config += `		application_filters = [{` + "\n"
+	config += `			search = "Azure"` + "\n"
 	config += `			types = [{` + "\n"
 	config += `				id = "WEBAPP"` + "\n"
 	config += `			}]` + "\n"

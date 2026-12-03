@@ -127,7 +127,7 @@ resource "fmc_group_policy" "example" {
   - Range: `15`-`600`
   - Default value: `20`
 - `maximum_connection_time` (Number) Maximum user connection time in minutes.
-  - Range: `1`-`4473924`
+  - Range: `0`-`4473924`
 - `maximum_connection_time_alert_interval` (Number) Specifies the interval of time before maximum connection time is reached to display a message to the user.
   - Range: `1`-`30`
 - `mtu_size` (Number) Maximum Transmission Unit (MTU) size for SSL connections.

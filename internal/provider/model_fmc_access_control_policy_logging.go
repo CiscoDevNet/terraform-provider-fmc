@@ -40,6 +40,7 @@ type AccessControlPolicyLogging struct {
 	SyslogAlertId                      types.String `tfsdk:"syslog_alert_id"`
 	SyslogUsePlatformSettings          types.Bool   `tfsdk:"syslog_use_platform_settings"`
 	SyslogPlatformSettingsSeverity     types.String `tfsdk:"syslog_platform_settings_severity"`
+	SendToSplunk                       types.Bool   `tfsdk:"send_to_splunk"`
 	IpsEventsSendSyslog                types.Bool   `tfsdk:"ips_events_send_syslog"`
 	IpsEventsSyslogSeverity            types.String `tfsdk:"ips_events_syslog_severity"`
 	IpsEventsSyslogAlertId             types.String `tfsdk:"ips_events_syslog_alert_id"`
@@ -77,6 +78,9 @@ func (data AccessControlPolicyLogging) toBody(ctx context.Context, state AccessC
 	}
 	if !data.SyslogPlatformSettingsSeverity.IsNull() {
 		body, _ = sjson.Set(body, "severityForPlatformSettingSyslogConfig", data.SyslogPlatformSettingsSeverity.ValueString())
+	}
+	if !data.SendToSplunk.IsNull() {
+		body, _ = sjson.Set(body, "enableSplunk", data.SendToSplunk.ValueBool())
 	}
 	if !data.IpsEventsSendSyslog.IsNull() {
 		body, _ = sjson.Set(body, "enableipsSyslog", data.IpsEventsSendSyslog.ValueBool())
@@ -123,6 +127,11 @@ func (data *AccessControlPolicyLogging) fromBody(ctx context.Context, res gjson.
 		data.SyslogPlatformSettingsSeverity = types.StringValue(value.String())
 	} else {
 		data.SyslogPlatformSettingsSeverity = types.StringNull()
+	}
+	if value := res.Get("enableSplunk"); value.Exists() {
+		data.SendToSplunk = types.BoolValue(value.Bool())
+	} else {
+		data.SendToSplunk = types.BoolNull()
 	}
 	if value := res.Get("enableipsSyslog"); value.Exists() {
 		data.IpsEventsSendSyslog = types.BoolValue(value.Bool())
@@ -184,6 +193,11 @@ func (data *AccessControlPolicyLogging) fromBodyPartial(ctx context.Context, res
 		data.SyslogPlatformSettingsSeverity = types.StringValue(value.String())
 	} else {
 		data.SyslogPlatformSettingsSeverity = types.StringNull()
+	}
+	if value := res.Get("enableSplunk"); value.Exists() && !data.SendToSplunk.IsNull() {
+		data.SendToSplunk = types.BoolValue(value.Bool())
+	} else {
+		data.SendToSplunk = types.BoolNull()
 	}
 	if value := res.Get("enableipsSyslog"); value.Exists() && !data.IpsEventsSendSyslog.IsNull() {
 		data.IpsEventsSendSyslog = types.BoolValue(value.Bool())

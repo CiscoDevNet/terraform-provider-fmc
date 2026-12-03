@@ -32,6 +32,7 @@ data "fmc_access_control_policy" "example" {
 ### Read-Only
 
 - `categories` (Attributes List) Ordered list of categories. (see [below for nested schema](#nestedatt--categories))
+- `decryption_policy_id` (String) Id of the Decryption Policy.
 - `default_action` (String) Action to be taken, when traffic does not match any Access Rule.
 - `default_action_id` (String) Id of the default action.
 - `default_action_intrusion_policy_id` (String) Id of the Intrusion Policy. Cannot be set when default action is BLOCK, TRUST, NETWORK_DISCOVERY.
@@ -123,6 +124,7 @@ Read-Only:
 - `business_relevances` (Attributes Set) Set of Application Business Relevance levels. (see [below for nested schema](#nestedatt--rules--application_filters--business_relevances))
 - `categories` (Attributes Set) Set of Application Categories. (see [below for nested schema](#nestedatt--rules--application_filters--categories))
 - `risks` (Attributes Set) Set of Application Risk levels. (see [below for nested schema](#nestedatt--rules--application_filters--risks))
+- `search` (String) Search string of the application filter (matches application names).
 - `tags` (Attributes Set) Set of Application Tags. (see [below for nested schema](#nestedatt--rules--application_filters--tags))
 - `types` (Attributes Set) Set of Application Types. (see [below for nested schema](#nestedatt--rules--application_filters--types))
 

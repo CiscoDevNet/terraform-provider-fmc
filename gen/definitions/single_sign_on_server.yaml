@@ -68,7 +68,7 @@ attributes:
     example: RSA-SHA256
   - model_name: requestTimeout
     type: Int64
-    min_int: 1
+    min_int: 0
     max_int: 7200
     default_value: 300
     example: 300

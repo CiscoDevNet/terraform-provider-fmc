@@ -18,6 +18,7 @@ resource "fmc_access_control_policy_logging" "example" {
   syslog_alert_id                         = "35e197ca-33a8-11ef-b2d1-d98ae17766e7"
   syslog_use_platform_settings            = true
   syslog_platform_settings_severity       = "CRIT"
+  send_to_splunk                          = true
   ips_events_send_syslog                  = true
   ips_events_syslog_severity              = "ERR"
   ips_events_syslog_alert_id              = "35e197ca-33a8-11ef-b2d1-d98ae17766e7"
@@ -45,6 +46,7 @@ resource "fmc_access_control_policy_logging" "example" {
 - `ips_events_syslog_alert_id` (String) Id of the syslog alert used for IPS events. If not set, the default syslog alert (`syslog_alert_id`) is used.
 - `ips_events_syslog_severity` (String) Severity of syslog messages for IPS events.
   - Choices: `ALERT`, `CRIT`, `DEBUG`, `EMERG`, `ERR`, `INFO`, `NOTICE`, `WARNING`
+- `send_to_splunk` (Boolean) Send events of this Access Control Policy to Splunk.
 - `syslog_alert_id` (String) Id of the default syslog alert used for connection events of this Access Control Policy.
 - `syslog_platform_settings_severity` (String) Severity of syslog messages sent using the syslog configuration from FTD Platform Settings.
   - Choices: `ALERT`, `CRIT`, `DEBUG`, `EMERG`, `ERR`, `INFO`, `NOTICE`, `WARNING`
