@@ -1,0 +1,479 @@
+# Manual resource - Create, Read, Update (Rules are not read by data source). Derived from identity_policy.yaml.
+---
+name: QoS Policy
+rest_endpoint: /api/fmc_config/v1/domain/{DOMAIN_UUID}/policy/qospolicies
+doc_category: Policies
+res_description: This resource manages a QoS Policy with its Rules (rate limiting).
+skip_minimum_test: true
+attributes:
+  - model_name: name
+    type: String
+    mandatory: true
+    description: Name of the QoS Policy.
+    example: my_qos_policy
+    data_source_query: true
+  - model_name: type
+    type: String
+    description: Type of the object; this value is always 'QosPolicy'.
+    computed: true
+  - model_name: type
+    type: String
+    value: QosPolicy
+  - model_name: description
+    type: String
+    description: Description of the QoS Policy.
+    example: My QoS Policy
+
+  # Rules
+  - model_name: dummy_rules
+    tf_name: rules
+    type: List
+    ordered_list: true
+    description: Ordered list of Rules.
+    attributes:
+      - model_name: id
+        type: String
+        description: Id of the QoS Rule.
+        resource_id: true
+        exclude_example: true
+        exclude_test: true
+      - model_name: type
+        type: String
+        value: QosRule
+      - model_name: name
+        type: String
+        description: Name of the QoS Rule.
+        mandatory: true
+        example: rule_1
+      - model_name: enabled
+        type: Bool
+        description: Enable rule.
+        example: true
+        default_value: "true"
+      - model_name: applyOn
+        tf_name: apply_on
+        type: String
+        description: Interfaces to which the rate limit is applied.
+        enum_values: [SOURCE_INTERFACE, DESTINATION_INTERFACE]
+        mandatory: true
+        example: SOURCE_INTERFACE
+      - model_name: trafficDownloadLimit
+        tf_name: traffic_download_limit
+        type: String
+        description: Download rate limit in Mbit/s (0.008 to 100000). UNLIMITED if unset.
+        example: "100"
+      - model_name: trafficUploadLimit
+        tf_name: traffic_upload_limit
+        type: String
+        description: Upload rate limit in Mbit/s (0.008 to 100000). UNLIMITED if unset.
+        example: "50"
+      - model_name: sourceInterfaces
+        tf_name: source_interfaces
+        type: Set
+        description: Source interface objects (Security Zones or Interface Groups).
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the interface object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470, test_value: fmc_security_zone.test.id}
+          - {model_name: type, type: String, mandatory: true, description: Type of the interface object., example: SecurityZone, enum_values: [SecurityZone, InterfaceGroup], test_value: fmc_security_zone.test.type}
+      - model_name: destinationInterfaces
+        tf_name: destination_interfaces
+        type: Set
+        description: Destination interface objects (Security Zones or Interface Groups).
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the interface object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the interface object., example: SecurityZone, enum_values: [SecurityZone, InterfaceGroup]}
+
+      - model_name: literals
+        data_path: [sourceNetworks]
+        tf_name: source_network_literals
+        description: Set of objects that represent sources of traffic (literally specified).
+        type: Set
+        attributes:
+          - model_name: type
+            type: String
+            value: AnyNonEmptyString
+          - model_name: value
+            type: String
+            id: true
+            description: IP address or network in CIDR format.
+            example: 10.1.1.0/24
+      - model_name: objects
+        data_path: [sourceNetworks]
+        tf_name: source_network_objects
+        description: Set of objects that represent sources of traffic (Host, Network, Range, FQDN, Network Group, Country, Continent or Geolocation).
+        type: Set
+        attributes:
+          - model_name: id
+            type: String
+            description: Id of the object.
+            id: true
+            example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+            test_value: fmc_network.test.id
+            mandatory: true
+          - model_name: type
+            type: String
+            description: Type of the object.
+            example: Network
+            test_value: fmc_network.test.type
+            mandatory: true
+      - model_name: literals
+        data_path: [destinationNetworks]
+        tf_name: destination_network_literals
+        description: Set of objects that represent destinations of traffic (literally specified).
+        type: Set
+        attributes:
+          - model_name: type
+            type: String
+            value: AnyNonEmptyString
+          - model_name: value
+            type: String
+            id: true
+            description: IP address or network in CIDR format.
+            example: 10.2.2.0/24
+      - model_name: objects
+        data_path: [destinationNetworks]
+        tf_name: destination_network_objects
+        description: Set of objects that represent destinations of traffic (Host, Network, Range, FQDN, Network Group, Country, Continent or Geolocation).
+        type: Set
+        attributes:
+          - model_name: id
+            type: String
+            description: Id of the object.
+            id: true
+            example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+            test_value: fmc_host.test.id
+            mandatory: true
+          - model_name: type
+            type: String
+            description: Type of the object.
+            example: Network
+            test_value: fmc_host.test.type
+            mandatory: true
+      - model_name: literals
+        data_path: [sourcePorts]
+        tf_name: source_port_literals
+        description: Set of objects that represent protocol/port (literally specified).
+        type: Set
+        attributes:
+          - model_name: type
+            type: String
+            value: PortLiteral
+          - model_name: protocol
+            type: String
+            example: "6"
+            enum_values: ["6", "17"]
+            mandatory: true
+            description: IANA protocol number.
+          - model_name: port
+            type: String
+            example: "80"
+            description: Port number.
+      - model_name: objects
+        data_path: [sourcePorts]
+        tf_name: source_port_objects
+        description: Set of objects representing source ports associated with the rule.
+        type: Set
+        exclude_test: true
+        attributes:
+          - model_name: id
+            type: String
+            description: Id of the object.
+            id: true
+            example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+            test_value: fmc_port.test.id
+          - model_name: type
+            type: String
+            value: AnyNonEmptyString
+      - model_name: literals
+        data_path: [destinationPorts]
+        tf_name: destination_port_literals
+        description: Set of objects that represent protocol/port (literally specified).
+        type: Set
+        attributes:
+          - model_name: type
+            type: String
+            enum_values: [PortLiteral, ICMPv4PortLiteral]
+            mandatory: true
+            example: PortLiteral
+            description: Type of the object.
+          - model_name: port
+            type: String
+            example: "80"
+            description: Port number.
+          - model_name: protocol
+            type: String
+            example: "6"
+            mandatory: true
+            description: IANA protocol number.
+          - model_name: icmpType
+            type: String
+            example: "0"
+            exclude_test: true
+            exclude_example: true
+            description: ICMP type.
+          - model_name: code
+            tf_name: icmp_code
+            type: String
+            example: "0"
+            exclude_test: true
+            exclude_example: true
+            description: ICMP code.
+      - model_name: objects
+        data_path: [destinationPorts]
+        tf_name: destination_port_objects
+        description: Set of objects representing destination ports associated with the rule.
+        type: Set
+        exclude_test: true
+        attributes:
+          - model_name: id
+            type: String
+            description: Id of the object.
+            id: true
+            example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+            test_value: fmc_port.test.id
+          - model_name: type
+            type: String
+            value: AnyNonEmptyString
+      - model_name: endPointDeviceTypes
+        tf_name: endpoint_device_types
+        description: Set of objects representing the source Endpoint Device Types.
+        type: Set
+        exclude_test: true
+        attributes:
+          - model_name: name
+            type: String
+            description: Name of the object.
+            example: my_endpoint_device_types
+            mandatory: true
+          - model_name: id
+            type: String
+            description: Id of the object.
+            id: true
+            example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+            mandatory: true
+          - model_name: type
+            type: String
+            description: Type of the object.
+            example: EndPointDeviceType
+            mandatory: true
+      - model_name: literals
+        data_path: [urls]
+        tf_name: url_literals
+        description: Set of objects representing the URLs associated with the rule (literally specified).
+        type: Set
+        exclude_test: true
+        attributes:
+          - model_name: url
+            type: String
+            description: URL such as https://www.example.com/app
+            mandatory: true
+            example: "https://www.example.com/app"
+      - model_name: objects
+        data_path: [urls]
+        tf_name: url_objects
+        description: Set of objects representing the URLs associated with the rule.
+        type: Set
+        exclude_test: true
+        attributes:
+          - model_name: id
+            type: String
+            description: Id of the object.
+            id: true
+            example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+            # test_value: fmc_url.test.id
+          - model_name: type
+            type: String
+            description: Type of the object.
+            value: AnyNonEmptyString
+      - model_name: urlCategoriesWithReputation
+        data_path: [urls]
+        tf_name: url_categories
+        description: Set of objects representing the URL Categories associated with the rule.
+        type: Set
+        exclude_test: true
+        attributes:
+          - model_name: id
+            data_path: [category]
+            type: String
+            description: Id of the object.
+            id: true
+            example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+            # test_value: fmc_url_category.test.id
+          - model_name: type
+            data_path: [category]
+            type: String
+            description: Type of the object.
+            value: AnyNonEmptyString
+          - model_name: reputation
+            type: String
+            description: Reputation applicable to the URL Category.
+            enum_values:
+              - ANY_EXCEPT_UNKNOWN
+              - TRUSTED
+              - FAVORABLE
+              - NEUTRAL
+              - QUESTIONABLE
+              - UNTRUSTED
+              - ANY_AND_UNKNOWN
+              - TRUSTED_AND_UNKNOWN
+              - FAVORABLE_AND_UNKNOWN
+              - NEUTRAL_AND_UNKNOWN
+              - QUESTIONABLE_AND_UNKNOWN
+              - UNTRUSTED_AND_UNKNOWN
+            example: QUESTIONABLE_AND_UNKNOWN
+      - model_name: applications
+        data_path: [applications]
+        type: Set
+        description: Set of applications.
+        exclude_test: true
+        attributes:
+          - model_name: id
+            type: String
+            description: Id of the Application.
+            id: true
+            example: "7967"
+            mandatory: true
+      - model_name: applicationFilters
+        data_path: [applications]
+        tf_name: application_filter_objects
+        type: Set
+        description: Set of Application Filtering objects.
+        exclude_test: true
+        attributes:
+          - model_name: id
+            type: String
+            description: Id of the Application Filter.
+            id: true
+            example: "bb18bf88-eddc-11ef-83d2-b4300fadd560"
+            mandatory: true
+      - model_name: inlineApplicationFilters
+        data_path: [applications]
+        tf_name: application_filters
+        type: List
+        description: List of Application Filtering conditions.
+        ordered_list: true
+        attributes:
+        - model_name: applicationTypes
+          tf_name: types
+          type: Set
+          description: Set of Application Types.
+          attributes:
+            - model_name: id
+              type: String
+              description: Id of the Application Type.
+              example: "WEBAPP"
+              id: true
+              mandatory: true
+        - model_name: risks
+          type: Set
+          description: Set of Application Risk levels.
+          attributes:
+            - model_name: id
+              type: String
+              description: Id of the Application Risk level.
+              example: "VERY_LOW"
+              id: true
+              mandatory: true
+        - model_name: productivities
+          tf_name: business_relevances
+          type: Set
+          description: Set of Application Business Relevance levels.
+          attributes:
+            - model_name: id
+              type: String
+              description: Id of the Application Business Relevance level.
+              example: "LOW"
+              id: true
+              mandatory: true
+        - model_name: categories
+          type: Set
+          description: Set of Application Categories.
+          attributes:
+            - model_name: id
+              type: String
+              description: Id of the Application Category.
+              example: "118"
+              id: true
+              mandatory: true
+        - model_name: tags
+          type: Set
+          description: Set of Application Tags.
+          attributes:
+            - model_name: id
+              type: String
+              description: Id of the Application Tag.
+              example: "24"
+              id: true
+              mandatory: true
+        - model_name: objects
+          data_path: [users]
+          tf_name: user_objects
+          type: Set
+          description: User objects.
+          exclude_test: true
+          attributes:
+            - model_name: id
+              type: String
+              description: Id of the User or User Group object.
+              id: true
+              mandatory: true
+              example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+            - model_name: type
+              type: String
+              description: Type of the User or User Group object.
+              enum_values: [RealmUser, RealmUserGroup]
+              example: RealmUser
+              mandatory: true
+            - model_name: name
+              type: String
+              description: Name of the User or User Group object.
+              mandatory: true
+              example: MyRealmUser1
+            - model_name: id
+              data_path: [realm]
+              tf_name: realm_id
+              type: String
+              id: true
+              mandatory: true
+              description: Id of the Realm the User or User Group belongs to.
+              example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+            - model_name: type
+              data_path: [realm]
+              tf_name: realm_type
+              type: String
+              description: Type of the Realm the User or User Group belongs to.
+              enum_values: [Realm]
+              example: "Realm"
+            - model_name: name
+              data_path: [realm]
+              tf_name: realm_name
+              type: String
+              description: Name of the Realm the User or User Group belongs to.
+              example: "MyRealm"
+
+test_prerequisites: |-
+  resource "fmc_security_zone" "test" {
+    name           = "qos_policy_zone"
+    interface_type = "ROUTED"
+  }
+
+  resource "fmc_network" "test" {
+    name   = "qos_policy_network"
+    prefix = "10.0.0.0/24"
+  }
+
+  resource "fmc_host" "test" {
+    name = "qos_policy_host"
+    ip   = "10.1.1.1"
+  }
+
+  resource "fmc_port" "test" {
+    name     = "qos_policy_port"
+    protocol = "UDP"
+    port     = "53"
+  }
+
+  resource "fmc_url" "test" {
+    name = "qos_policy_url"
+    url  = "www.example.com"
+  }
