@@ -376,7 +376,7 @@ attributes:
     tf_name: maximum_connection_time
     description: Maximum user connection time in minutes.
     example: 3600
-    min_int: 1
+    min_int: 0
     max_int: 4473924
   - model_name: maxConnectionTimeAlertInterval
     data_path: ["advancedSettings", "sessionSettings"]

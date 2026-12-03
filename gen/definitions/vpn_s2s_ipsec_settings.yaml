@@ -99,7 +99,7 @@ attributes:
     description: >-
       Volume of traffic (in kilobytes) that can pass between IPsec peers
       using a given security association before it expires.
-    min_int: 10
+    min_int: 0
     max_int: 2147483647
     example: 4608000
   # ESPv3 settings

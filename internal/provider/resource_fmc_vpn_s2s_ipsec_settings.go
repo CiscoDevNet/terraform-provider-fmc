@@ -168,10 +168,10 @@ func (r *VPNS2SIPSECSettingsResource) Schema(ctx context.Context, req resource.S
 				},
 			},
 			"lifetime_size": schema.Int64Attribute{
-				MarkdownDescription: helpers.NewAttributeDescription("Volume of traffic (in kilobytes) that can pass between IPsec peers using a given security association before it expires.").AddIntegerRangeDescription(10, 2147483647).String,
+				MarkdownDescription: helpers.NewAttributeDescription("Volume of traffic (in kilobytes) that can pass between IPsec peers using a given security association before it expires.").AddIntegerRangeDescription(0, 2147483647).String,
 				Optional:            true,
 				Validators: []validator.Int64{
-					int64validator.Between(10, 2147483647),
+					int64validator.Between(0, 2147483647),
 				},
 			},
 			"validate_incoming_icmp_error_messages": schema.BoolAttribute{

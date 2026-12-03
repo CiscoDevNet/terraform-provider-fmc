@@ -59,7 +59,7 @@ resource "fmc_vpn_s2s_ipsec_settings" "example" {
 - `lifetime_duration` (Number) Number of seconds a security association exists before expiring.
   - Range: `120`-`2147483647`
 - `lifetime_size` (Number) Volume of traffic (in kilobytes) that can pass between IPsec peers using a given security association before it expires.
-  - Range: `10`-`2147483647`
+  - Range: `0`-`2147483647`
 - `perfect_forward_secrecy` (Boolean) Enable IPSEC Perfect Forward Secrecy (PFS).
 - `perfect_forward_secrecy_modulus_group` (String) Modulus group for IPSEC Perfect Forward Secrecy (PFS).
   - Choices: `1`, `2`, `5`, `14`, `15`, `16`, `19`, `20`, `21`, `24`, `31`
