@@ -45,6 +45,7 @@ func TestAccFmcQoSPolicy(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("fmc_qos_policy.test", "rules.0.destination_port_literals.0.type", "PortLiteral"))
 	checks = append(checks, resource.TestCheckResourceAttr("fmc_qos_policy.test", "rules.0.destination_port_literals.0.port", "80"))
 	checks = append(checks, resource.TestCheckResourceAttr("fmc_qos_policy.test", "rules.0.destination_port_literals.0.protocol", "6"))
+	checks = append(checks, resource.TestCheckResourceAttr("fmc_qos_policy.test", "rules.0.application_filters.0.search", "Azure"))
 	checks = append(checks, resource.TestCheckResourceAttr("fmc_qos_policy.test", "rules.0.application_filters.0.types.0.id", "WEBAPP"))
 	checks = append(checks, resource.TestCheckResourceAttr("fmc_qos_policy.test", "rules.0.application_filters.0.risks.0.id", "VERY_LOW"))
 	checks = append(checks, resource.TestCheckResourceAttr("fmc_qos_policy.test", "rules.0.application_filters.0.business_relevances.0.id", "LOW"))
@@ -146,6 +147,7 @@ func testAccFmcQoSPolicyConfig_all() string {
 	config += `			protocol = "6"` + "\n"
 	config += `		}]` + "\n"
 	config += `		application_filters = [{` + "\n"
+	config += `			search = "Azure"` + "\n"
 	config += `			types = [{` + "\n"
 	config += `				id = "WEBAPP"` + "\n"
 	config += `			}]` + "\n"

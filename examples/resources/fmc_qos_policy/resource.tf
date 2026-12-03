@@ -100,6 +100,7 @@ resource "fmc_qos_policy" "example" {
       ]
       application_filters = [
         {
+          search = "Azure"
           types = [
             {
               id = "WEBAPP"

@@ -130,6 +130,7 @@ type QoSPolicyRulesApplicationFilterObjects struct {
 	Id types.String `tfsdk:"id"`
 }
 type QoSPolicyRulesApplicationFilters struct {
+	Search             types.String                                         `tfsdk:"search"`
 	Types              []QoSPolicyRulesApplicationFiltersTypes              `tfsdk:"types"`
 	Risks              []QoSPolicyRulesApplicationFiltersRisks              `tfsdk:"risks"`
 	BusinessRelevances []QoSPolicyRulesApplicationFiltersBusinessRelevances `tfsdk:"business_relevances"`
@@ -550,6 +551,9 @@ func (data QoSPolicy) toBody(ctx context.Context, state QoSPolicy) string {
 				applicationFiltersChildBody.WriteString("[")
 				for _, childItem := range item.ApplicationFilters {
 					itemChildBody := ""
+					if !childItem.Search.IsNull() {
+						itemChildBody, _ = sjson.Set(itemChildBody, "search", childItem.Search.ValueString())
+					}
 					if len(childItem.Types) > 0 {
 						var typesChildChildBody strings.Builder
 						typesChildChildBody.WriteString("[")
@@ -1040,6 +1044,11 @@ func (data *QoSPolicy) fromBody(ctx context.Context, res gjson.Result) {
 				value.ForEach(func(k, res gjson.Result) bool {
 					parent := &data
 					data := QoSPolicyRulesApplicationFilters{}
+					if value := res.Get("search"); value.Exists() {
+						data.Search = types.StringValue(value.String())
+					} else {
+						data.Search = types.StringNull()
+					}
 					if value := res.Get("applicationTypes"); value.Exists() {
 						data.Types = make([]QoSPolicyRulesApplicationFiltersTypes, 0, int(value.Get("#").Int()))
 						value.ForEach(func(k, res gjson.Result) bool {
@@ -1991,6 +2000,11 @@ func (data *QoSPolicy) fromBodyPartial(ctx context.Context, res gjson.Result) {
 			parent := &data
 			data := (*parent).ApplicationFilters[i]
 			res := applicationFiltersArray[i]
+			if value := res.Get("search"); value.Exists() && !data.Search.IsNull() {
+				data.Search = types.StringValue(value.String())
+			} else {
+				data.Search = types.StringNull()
+			}
 			typesArray := res.Get("applicationTypes")
 			for i := 0; i < len(data.Types); i++ {
 				keys := [...]string{"id"}

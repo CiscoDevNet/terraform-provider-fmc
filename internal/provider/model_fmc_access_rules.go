@@ -170,6 +170,7 @@ type AccessRulesItemsApplicationFilterObjects struct {
 	Id types.String `tfsdk:"id"`
 }
 type AccessRulesItemsApplicationFilters struct {
+	Search             types.String                                           `tfsdk:"search"`
 	Types              []AccessRulesItemsApplicationFiltersTypes              `tfsdk:"types"`
 	Risks              []AccessRulesItemsApplicationFiltersRisks              `tfsdk:"risks"`
 	BusinessRelevances []AccessRulesItemsApplicationFiltersBusinessRelevances `tfsdk:"business_relevances"`
@@ -738,6 +739,9 @@ func (data AccessRules) toBody(ctx context.Context, state AccessRules) string {
 				applicationFiltersChildBody.WriteString("[")
 				for _, childItem := range item.ApplicationFilters {
 					itemChildBody := ""
+					if !childItem.Search.IsNull() {
+						itemChildBody, _ = sjson.Set(itemChildBody, "search", childItem.Search.ValueString())
+					}
 					if len(childItem.Types) > 0 {
 						var typesChildChildBody strings.Builder
 						typesChildChildBody.WriteString("[")
@@ -1372,6 +1376,11 @@ func (data *AccessRules) fromBody(ctx context.Context, res gjson.Result) {
 				value.ForEach(func(k, res gjson.Result) bool {
 					parent := &data
 					data := AccessRulesItemsApplicationFilters{}
+					if value := res.Get("search"); value.Exists() {
+						data.Search = types.StringValue(value.String())
+					} else {
+						data.Search = types.StringNull()
+					}
 					if value := res.Get("applicationTypes"); value.Exists() {
 						data.Types = make([]AccessRulesItemsApplicationFiltersTypes, 0, int(value.Get("#").Int()))
 						value.ForEach(func(k, res gjson.Result) bool {
@@ -2641,6 +2650,11 @@ func (data *AccessRules) fromBodyPartial(ctx context.Context, res gjson.Result) 
 			parent := &data
 			data := (*parent).ApplicationFilters[i]
 			res := applicationFiltersArray[i]
+			if value := res.Get("search"); value.Exists() && !data.Search.IsNull() {
+				data.Search = types.StringValue(value.String())
+			} else {
+				data.Search = types.StringNull()
+			}
 			typesArray := res.Get("applicationTypes")
 			for i := 0; i < len(data.Types); i++ {
 				keys := [...]string{"id"}

@@ -173,6 +173,7 @@ resource "fmc_access_control_policy" "example" {
       ]
       application_filters = [
         {
+          search = "Azure"
           types = [
             {
               id = "WEBAPP"
@@ -354,6 +355,7 @@ Optional:
 - `business_relevances` (Attributes Set) Set of Application Business Relevance levels. (see [below for nested schema](#nestedatt--rules--application_filters--business_relevances))
 - `categories` (Attributes Set) Set of Application Categories. (see [below for nested schema](#nestedatt--rules--application_filters--categories))
 - `risks` (Attributes Set) Set of Application Risk levels. (see [below for nested schema](#nestedatt--rules--application_filters--risks))
+- `search` (String) Search string of the application filter (matches application names).
 - `tags` (Attributes Set) Set of Application Tags. (see [below for nested schema](#nestedatt--rules--application_filters--tags))
 - `types` (Attributes Set) Set of Application Types. (see [below for nested schema](#nestedatt--rules--application_filters--types))
 
