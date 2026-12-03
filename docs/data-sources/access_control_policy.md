@@ -32,6 +32,7 @@ data "fmc_access_control_policy" "example" {
 ### Read-Only
 
 - `categories` (Attributes List) Ordered list of categories. (see [below for nested schema](#nestedatt--categories))
+- `decryption_policy_id` (String) Id of the Decryption Policy.
 - `default_action` (String) Action to be taken, when traffic does not match any Access Rule.
 - `default_action_id` (String) Id of the default action.
 - `default_action_intrusion_policy_id` (String) Id of the Intrusion Policy. Cannot be set when default action is BLOCK, TRUST, NETWORK_DISCOVERY.

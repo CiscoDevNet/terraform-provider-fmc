@@ -12,6 +12,7 @@ description: |-
 - (Enhancement) Add support for `fmc_qos_policy`
 - (Enhancement) Add support for `fmc_device_policy_based_route`
 - (Enhancement) Add support for `fmc_decryption_policy`
+- (Enhancement) `fmc_access_control_policy`: Add `decryption_policy_id`
 
 ## 2.8.0
 

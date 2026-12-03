@@ -57,6 +57,7 @@ type AccessControlPolicy struct {
 	DefaultActionIntrusionPolicyId  types.String                    `tfsdk:"default_action_intrusion_policy_id"`
 	DefaultActionVariableSetId      types.String                    `tfsdk:"default_action_variable_set_id"`
 	PrefilterPolicyId               types.String                    `tfsdk:"prefilter_policy_id"`
+	DecryptionPolicyId              types.String                    `tfsdk:"decryption_policy_id"`
 	ManageCategories                types.Bool                      `tfsdk:"manage_categories"`
 	Categories                      []AccessControlPolicyCategories `tfsdk:"categories"`
 	ManageRules                     types.Bool                      `tfsdk:"manage_rules"`
@@ -318,6 +319,9 @@ func (data AccessControlPolicy) toBody(ctx context.Context, state AccessControlP
 	}
 	if !data.PrefilterPolicyId.IsNull() {
 		body, _ = sjson.Set(body, "prefilterPolicySetting.id", data.PrefilterPolicyId.ValueString())
+	}
+	if !data.DecryptionPolicyId.IsNull() {
+		body, _ = sjson.Set(body, "decryptionPolicySetting.id", data.DecryptionPolicyId.ValueString())
 	}
 	if len(data.Categories) > 0 {
 		var categoriesBody strings.Builder
@@ -1089,6 +1093,11 @@ func (data *AccessControlPolicy) fromBody(ctx context.Context, res gjson.Result)
 	} else {
 		data.PrefilterPolicyId = types.StringNull()
 	}
+	if value := res.Get("decryptionPolicySetting.id"); value.Exists() {
+		data.DecryptionPolicyId = types.StringValue(value.String())
+	} else {
+		data.DecryptionPolicyId = types.StringNull()
+	}
 	data.ManageCategories = types.BoolValue(true)
 	if value := res.Get("dummy_categories"); value.Exists() {
 		data.Categories = make([]AccessControlPolicyCategories, 0, int(value.Get("#").Int()))
@@ -1795,6 +1804,11 @@ func (data *AccessControlPolicy) fromBodyPartial(ctx context.Context, res gjson.
 		data.PrefilterPolicyId = types.StringValue(value.String())
 	} else {
 		data.PrefilterPolicyId = types.StringNull()
+	}
+	if value := res.Get("decryptionPolicySetting.id"); value.Exists() && !data.DecryptionPolicyId.IsNull() {
+		data.DecryptionPolicyId = types.StringValue(value.String())
+	} else {
+		data.DecryptionPolicyId = types.StringNull()
 	}
 	categoriesArray := res.Get("dummy_categories").Array()
 	{
