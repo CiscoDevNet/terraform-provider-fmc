@@ -4,6 +4,7 @@
 - (Enhancement) Add support for `fmc_device_policy_based_route`
 - (Enhancement) Add support for `fmc_decryption_policy`
 - (Enhancement) `fmc_access_control_policy`: Add `decryption_policy_id`
+- (Enhancement) `fmc_access_control_policy_logging`: Add `send_to_splunk`
 
 ## 2.8.0
 

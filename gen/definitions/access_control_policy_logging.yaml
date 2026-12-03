@@ -39,6 +39,12 @@ attributes:
     enum_values: [ALERT, CRIT, DEBUG, EMERG, ERR, INFO, NOTICE, WARNING]
     example: CRIT
 
+  - model_name: enableSplunk
+    tf_name: send_to_splunk
+    type: Bool
+    description: Send events of this Access Control Policy to Splunk.
+    example: true
+
   # IPS events
   - model_name: enableipsSyslog
     tf_name: ips_events_send_syslog
