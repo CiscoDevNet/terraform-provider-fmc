@@ -329,6 +329,7 @@ func (p *FmcProvider) Resources(ctx context.Context) []func() resource.Resource 
 		NewAccessControlPolicyAdvancedLoggingResource,
 		NewAccessControlPolicyInheritanceResource,
 		NewAccessControlPolicyLoggingResource,
+		NewAccessControlPolicySecurityIntelligenceResource,
 		NewAccessRuleResource,
 		NewAccessRulesResource,
 		NewApplicationFilterResource,
