@@ -1,6 +1,7 @@
 ## Unreleased
 
 - (Enhancement) Add support for `fmc_qos_policy`
+- (Enhancement) Add support for `fmc_device_policy_based_route`
 
 ## 2.8.0
 
