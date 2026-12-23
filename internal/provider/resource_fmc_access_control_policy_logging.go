@@ -109,6 +109,10 @@ func (r *AccessControlPolicyLoggingResource) Schema(ctx context.Context, req res
 					stringvalidator.OneOf("ALERT", "CRIT", "DEBUG", "EMERG", "ERR", "INFO", "NOTICE", "WARNING"),
 				},
 			},
+			"send_to_splunk": schema.BoolAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("Send events of this Access Control Policy to Splunk.").String,
+				Optional:            true,
+			},
 			"ips_events_send_syslog": schema.BoolAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("Send syslog messages for IPS events.").String,
 				Optional:            true,

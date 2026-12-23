@@ -188,6 +188,7 @@ type AccessRuleApplicationFilterObjects struct {
 }
 
 type AccessRuleApplicationFilters struct {
+	Search             types.String                                     `tfsdk:"search"`
 	Types              []AccessRuleApplicationFiltersTypes              `tfsdk:"types"`
 	Risks              []AccessRuleApplicationFiltersRisks              `tfsdk:"risks"`
 	BusinessRelevances []AccessRuleApplicationFiltersBusinessRelevances `tfsdk:"business_relevances"`
@@ -753,6 +754,9 @@ func (data AccessRule) toBody(ctx context.Context, state AccessRule) string {
 		applicationFiltersBody.WriteString("[")
 		for _, item := range data.ApplicationFilters {
 			itemBody := ""
+			if !item.Search.IsNull() {
+				itemBody, _ = sjson.Set(itemBody, "search", item.Search.ValueString())
+			}
 			if len(item.Types) > 0 {
 				var typesChildBody strings.Builder
 				typesChildBody.WriteString("[")
@@ -1367,6 +1371,11 @@ func (data *AccessRule) fromBody(ctx context.Context, res gjson.Result) {
 		value.ForEach(func(k, res gjson.Result) bool {
 			parent := &data
 			data := AccessRuleApplicationFilters{}
+			if value := res.Get("search"); value.Exists() {
+				data.Search = types.StringValue(value.String())
+			} else {
+				data.Search = types.StringNull()
+			}
 			if value := res.Get("applicationTypes"); value.Exists() {
 				data.Types = make([]AccessRuleApplicationFiltersTypes, 0, int(value.Get("#").Int()))
 				value.ForEach(func(k, res gjson.Result) bool {
@@ -2612,6 +2621,11 @@ func (data *AccessRule) fromBodyPartial(ctx context.Context, res gjson.Result) {
 		parent := &data
 		data := (*parent).ApplicationFilters[i]
 		res := applicationFiltersArray[i]
+		if value := res.Get("search"); value.Exists() && !data.Search.IsNull() {
+			data.Search = types.StringValue(value.String())
+		} else {
+			data.Search = types.StringNull()
+		}
 		typesArray := res.Get("applicationTypes")
 		for i := 0; i < len(data.Types); i++ {
 			keys := [...]string{"id"}

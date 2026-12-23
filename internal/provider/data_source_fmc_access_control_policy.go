@@ -133,6 +133,10 @@ func (d *AccessControlPolicyDataSource) Schema(ctx context.Context, req datasour
 				MarkdownDescription: "Id of the Prefilter Policy.",
 				Computed:            true,
 			},
+			"decryption_policy_id": schema.StringAttribute{
+				MarkdownDescription: "Id of the Decryption Policy.",
+				Computed:            true,
+			},
 			"manage_categories": schema.BoolAttribute{
 				MarkdownDescription: "Should this resource manage Access Policy Categories. For Data Sources this defaults to `false` (Categories are not read).",
 				Optional:            true,
@@ -573,6 +577,10 @@ func (d *AccessControlPolicyDataSource) Schema(ctx context.Context, req datasour
 							Computed:            true,
 							NestedObject: schema.NestedAttributeObject{
 								Attributes: map[string]schema.Attribute{
+									"search": schema.StringAttribute{
+										MarkdownDescription: "Search string of the application filter (matches application names).",
+										Computed:            true,
+									},
 									"types": schema.SetNestedAttribute{
 										MarkdownDescription: "Set of Application Types.",
 										Computed:            true,

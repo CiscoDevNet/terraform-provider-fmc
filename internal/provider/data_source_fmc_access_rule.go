@@ -485,6 +485,10 @@ func (d *AccessRuleDataSource) Schema(ctx context.Context, req datasource.Schema
 				Computed:            true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						"search": schema.StringAttribute{
+							MarkdownDescription: "Search string of the application filter (matches application names).",
+							Computed:            true,
+						},
 						"types": schema.SetNestedAttribute{
 							MarkdownDescription: "Set of Application Types.",
 							Computed:            true,

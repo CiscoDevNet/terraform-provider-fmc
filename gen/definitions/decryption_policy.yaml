@@ -1,0 +1,574 @@
+# Manual resource - Create, Read, Update (Rules are not read by data source). Derived from qos_policy.yaml.
+---
+name: Decryption Policy
+rest_endpoint: /api/fmc_config/v1/domain/{DOMAIN_UUID}/policy/decryptionpolicies
+doc_category: Policies
+res_description: This resource manages a Decryption Policy (expert mode) with its Rules.
+skip_minimum_test: true
+attributes:
+  - model_name: name
+    type: String
+    description: "Name of the Decryption Policy."
+    mandatory: true
+    example: my_decryption_policy
+    data_source_query: true
+  - model_name: type
+    type: String
+    description: Type of the object; this value is always 'DecryptionPolicy'.
+    computed: true
+  - model_name: type
+    type: String
+    value: DecryptionPolicy
+  - model_name: description
+    type: String
+    description: "Description of the Decryption Policy."
+    example: My Decryption Policy
+  - model_name: mode
+    type: String
+    description: "Policy mode. Rules are only available in EXPERT mode."
+    enum_values: ["EXPERT", "STANDARD"]
+    default_value: "EXPERT"
+    example: EXPERT
+  - model_name: policyAction
+    data_path: [defaultAction]
+    tf_name: default_action
+    type: String
+    description: "Default action for traffic that matches no rule."
+    enum_values: ["DO_NOT_DECRYPT", "BLOCK", "BLOCK_WITH_RESET"]
+    example: DO_NOT_DECRYPT
+  - model_name: eventLogAction
+    data_path: [defaultAction]
+    tf_name: default_action_log
+    type: String
+    description: "Logging of the default action."
+    enum_values: ["LOG_FLOW_END", "LOG_NONE"]
+    example: LOG_NONE
+  - model_name: decryptionErrors
+    data_path: [undecryptableActions]
+    tf_name: undecryptable_decryption_errors
+    type: String
+    description: "Action for undecryptable traffic: decryption errors."
+    enum_values: ["BLOCK", "BLOCK_WITH_RESET"]
+    example: BLOCK
+    exclude_test: true
+  - model_name: sslV2Session
+    data_path: [undecryptableActions]
+    tf_name: undecryptable_ssl_v2_session
+    type: String
+    description: "Action for undecryptable traffic: ssl v2 session."
+    enum_values: ["INHERIT_DEFAULT_ACTION", "DO_NOT_DECRYPT", "BLOCK", "BLOCK_WITH_RESET"]
+    example: INHERIT_DEFAULT_ACTION
+    exclude_test: true
+  - model_name: unknownCipherSuite
+    data_path: [undecryptableActions]
+    tf_name: undecryptable_unknown_cipher_suite
+    type: String
+    description: "Action for undecryptable traffic: unknown cipher suite."
+    enum_values: ["INHERIT_DEFAULT_ACTION", "DO_NOT_DECRYPT", "BLOCK", "BLOCK_WITH_RESET"]
+    example: INHERIT_DEFAULT_ACTION
+    exclude_test: true
+  - model_name: compressedSession
+    data_path: [undecryptableActions]
+    tf_name: undecryptable_compressed_session
+    type: String
+    description: "Action for undecryptable traffic: compressed session."
+    enum_values: ["INHERIT_DEFAULT_ACTION", "DO_NOT_DECRYPT", "BLOCK", "BLOCK_WITH_RESET"]
+    example: INHERIT_DEFAULT_ACTION
+    exclude_test: true
+  - model_name: handshakeErrors
+    data_path: [undecryptableActions]
+    tf_name: undecryptable_handshake_errors
+    type: String
+    description: "Action for undecryptable traffic: handshake errors."
+    enum_values: ["INHERIT_DEFAULT_ACTION", "DO_NOT_DECRYPT", "BLOCK", "BLOCK_WITH_RESET"]
+    example: INHERIT_DEFAULT_ACTION
+    exclude_test: true
+  - model_name: unsupportedCipherSuite
+    data_path: [undecryptableActions]
+    tf_name: undecryptable_unsupported_cipher_suite
+    type: String
+    description: "Action for undecryptable traffic: unsupported cipher suite."
+    enum_values: ["INHERIT_DEFAULT_ACTION", "DO_NOT_DECRYPT", "BLOCK", "BLOCK_WITH_RESET"]
+    example: INHERIT_DEFAULT_ACTION
+    exclude_test: true
+  - model_name: sessionNotCached
+    data_path: [undecryptableActions]
+    tf_name: undecryptable_session_not_cached
+    type: String
+    description: "Action for undecryptable traffic: session not cached."
+    enum_values: ["INHERIT_DEFAULT_ACTION", "DO_NOT_DECRYPT", "BLOCK", "BLOCK_WITH_RESET"]
+    example: INHERIT_DEFAULT_ACTION
+    exclude_test: true
+  - model_name: tls13Decryption
+    data_path: [advancedOptions]
+    tf_name: tls13_decryption
+    type: Bool
+    description: "Decrypt TLS 1.3 traffic."
+    example: true
+    exclude_test: true
+  - model_name: quicDecryption
+    data_path: [advancedOptions]
+    tf_name: quic_decryption
+    type: Bool
+    description: "Decrypt QUIC traffic."
+    example: true
+    exclude_test: true
+  - model_name: stripHTTP3
+    data_path: [advancedOptions]
+    tf_name: strip_http3
+    type: Bool
+    description: "Strip HTTP/3 advertisements."
+    example: true
+    exclude_test: true
+  - model_name: adaptiveProbe
+    data_path: [advancedOptions]
+    tf_name: adaptive_probe
+    type: Bool
+    description: "Use adaptive probing."
+    example: true
+    exclude_test: true
+  - model_name: disallowUntrustedIssuerResign
+    data_path: [advancedOptions]
+    tf_name: disallow_untrusted_issuer_resign
+    type: Bool
+    description: "Do not re-sign certificates of untrusted issuers."
+    example: true
+    exclude_test: true
+  - model_name: blockExtensions
+    data_path: [advancedOptions]
+    tf_name: block_extensions
+    type: Set
+    element_type: Int64
+    description: TLS extension numbers to block.
+    exclude_test: true
+    example: 65486
+  - model_name: logEnd
+    data_path: [logging]
+    tf_name: log_end
+    type: Bool
+    description: "Log connection end for policy level events."
+    example: false
+    exclude_test: true
+  - model_name: sendEvents
+    data_path: [logging]
+    tf_name: send_events
+    type: Bool
+    description: "Send events to the FMC."
+    example: false
+    exclude_test: true
+  - model_name: objects
+    data_path: [trustedCAs]
+    tf_name: trusted_cas
+    type: Set
+    description: Trusted CA certificates (External CA objects) used by the policy.
+    exclude_test: true
+    attributes:
+      - {model_name: id, type: String, id: true, mandatory: true, description: Id of the External CA certificate object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+      - {model_name: type, type: String, mandatory: true, description: Type of the object., example: ExternalCACertificate}
+
+  # Rules
+  - model_name: dummy_rules
+    tf_name: rules
+    type: List
+    ordered_list: true
+    description: Ordered list of Rules.
+    attributes:
+      - model_name: id
+        type: String
+        description: Id of the Decryption Rule.
+        resource_id: true
+        exclude_example: true
+        exclude_test: true
+      - model_name: type
+        type: String
+        value: DecryptionPolicyRule
+      - model_name: name
+        type: String
+        description: "Name of the Decryption Rule."
+        mandatory: true
+        example: rule_1
+      - model_name: enabled
+        type: Bool
+        description: "Enable rule."
+        default_value: "true"
+        example: true
+      - model_name: ruleAction
+        tf_name: rule_action
+        type: String
+        description: "Action of the rule."
+        enum_values: ["DECRYPT_RESIGN", "DECRYPT_KNOWN_KEY", "DECRYPT_REPLACE_CERT", "DO_NOT_DECRYPT", "BLOCK", "BLOCK_WITH_RESET", "MONITOR"]
+        mandatory: true
+        example: DO_NOT_DECRYPT
+      - model_name: replacePublicKey
+        tf_name: replace_public_key
+        type: Bool
+        description: "Only replace the public key of the certificate (DECRYPT_RESIGN)."
+        default_value: "false"
+        example: false
+        exclude_test: true
+      - model_name: clientThreat
+        tf_name: client_threat
+        type: String
+        description: "Client threat level to match."
+        enum_values: ["ANY", "VERY_LOW", "LOW", "MEDIUM", "HIGH", "VERY_HIGH"]
+        example: ANY
+        exclude_test: true
+      - model_name: logEnd
+        data_path: [logging]
+        tf_name: log_end
+        type: Bool
+        description: "Log connection end."
+        default_value: "false"
+        example: false
+        exclude_test: true
+      - model_name: sendEvents
+        data_path: [logging]
+        tf_name: send_events
+        type: Bool
+        description: "Send events to the FMC."
+        default_value: "false"
+        example: false
+        exclude_test: true
+      - model_name: sslv3
+        data_path: [tlsVersions]
+        tf_name: tls_sslv3
+        type: Bool
+        description: "Match SSLV3 traffic."
+        example: true
+        exclude_test: true
+      - model_name: tls10
+        data_path: [tlsVersions]
+        tf_name: tls_tls10
+        type: Bool
+        description: "Match TLS10 traffic."
+        example: true
+        exclude_test: true
+      - model_name: tls11
+        data_path: [tlsVersions]
+        tf_name: tls_tls11
+        type: Bool
+        description: "Match TLS11 traffic."
+        example: true
+        exclude_test: true
+      - model_name: tls12
+        data_path: [tlsVersions]
+        tf_name: tls_tls12
+        type: Bool
+        description: "Match TLS12 traffic."
+        example: true
+        exclude_test: true
+      - model_name: tls13
+        data_path: [tlsVersions]
+        tf_name: tls_tls13
+        type: Bool
+        description: "Match TLS13 traffic."
+        example: true
+        exclude_test: true
+      - model_name: valid
+        data_path: [certificateStatuses]
+        tf_name: certificate_status_valid
+        type: String
+        description: "Match certificates by status: valid."
+        enum_values: ["YES", "NO", "ANY"]
+        example: ANY
+        exclude_test: true
+      - model_name: serverMismatch
+        data_path: [certificateStatuses]
+        tf_name: certificate_status_server_mismatch
+        type: String
+        description: "Match certificates by status: server mismatch."
+        enum_values: ["YES", "NO", "ANY"]
+        example: ANY
+        exclude_test: true
+      - model_name: expired
+        data_path: [certificateStatuses]
+        tf_name: certificate_status_expired
+        type: String
+        description: "Match certificates by status: expired."
+        enum_values: ["YES", "NO", "ANY"]
+        example: ANY
+        exclude_test: true
+      - model_name: invalidIssuer
+        data_path: [certificateStatuses]
+        tf_name: certificate_status_invalid_issuer
+        type: String
+        description: "Match certificates by status: invalid issuer."
+        enum_values: ["YES", "NO", "ANY"]
+        example: ANY
+        exclude_test: true
+      - model_name: invalidCrl
+        data_path: [certificateStatuses]
+        tf_name: certificate_status_invalid_crl
+        type: String
+        description: "Match certificates by status: invalid crl."
+        enum_values: ["YES", "NO", "ANY"]
+        example: ANY
+        exclude_test: true
+      - model_name: invalidSignature
+        data_path: [certificateStatuses]
+        tf_name: certificate_status_invalid_signature
+        type: String
+        description: "Match certificates by status: invalid signature."
+        enum_values: ["YES", "NO", "ANY"]
+        example: ANY
+        exclude_test: true
+      - model_name: selfSigned
+        data_path: [certificateStatuses]
+        tf_name: certificate_status_self_signed
+        type: String
+        description: "Match certificates by status: self signed."
+        enum_values: ["YES", "NO", "ANY"]
+        example: ANY
+        exclude_test: true
+      - model_name: revoked
+        data_path: [certificateStatuses]
+        tf_name: certificate_status_revoked
+        type: String
+        description: "Match certificates by status: revoked."
+        enum_values: ["YES", "NO", "ANY"]
+        example: ANY
+        exclude_test: true
+      - model_name: invalidCertificate
+        data_path: [certificateStatuses]
+        tf_name: certificate_status_invalid_certificate
+        type: String
+        description: "Match certificates by status: invalid certificate."
+        enum_values: ["YES", "NO", "ANY"]
+        example: ANY
+        exclude_test: true
+      - model_name: notYetValid
+        data_path: [certificateStatuses]
+        tf_name: certificate_status_not_yet_valid
+        type: String
+        description: "Match certificates by status: not yet valid."
+        enum_values: ["YES", "NO", "ANY"]
+        example: ANY
+        exclude_test: true
+      - model_name: objects
+        data_path: [sourceZones]
+        tf_name: source_zones
+        type: Set
+        description: "Source zones or interface groups."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: SecurityZone}
+      - model_name: objects
+        data_path: [destinationZones]
+        tf_name: destination_zones
+        type: Set
+        description: "Destination zones or interface groups."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: SecurityZone}
+      - model_name: objects
+        data_path: [sourceNetworks]
+        tf_name: source_network_objects
+        type: Set
+        description: "Source network objects (Host, Network, Range, FQDN, Network Group, Country, Continent, Geolocation)."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: Network}
+      - model_name: objects
+        data_path: [destinationNetworks]
+        tf_name: destination_network_objects
+        type: Set
+        description: "Destination network objects."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: Network}
+      - model_name: literals
+        data_path: [sourceNetworks]
+        tf_name: source_network_literals
+        type: Set
+        description: Source networks (literally specified).
+        attributes:
+          - {model_name: type, type: String, value: AnyNonEmptyString}
+          - {model_name: value, type: String, id: true, description: IP address or network in CIDR format., example: 10.1.1.0/24}
+      - model_name: literals
+        data_path: [destinationNetworks]
+        tf_name: destination_network_literals
+        type: Set
+        description: Destination networks (literally specified).
+        attributes:
+          - {model_name: type, type: String, value: AnyNonEmptyString}
+          - {model_name: value, type: String, id: true, description: IP address or network in CIDR format., example: 10.2.2.0/24}
+      - model_name: objects
+        data_path: [sourcePorts]
+        tf_name: source_port_objects
+        type: Set
+        description: "Source port objects."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: ProtocolPortObject}
+      - model_name: objects
+        data_path: [destinationPorts]
+        tf_name: destination_port_objects
+        type: Set
+        description: "Destination port objects."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: ProtocolPortObject}
+      - model_name: literals
+        data_path: [sourcePorts]
+        tf_name: source_port_literals
+        type: Set
+        description: Source ports (literally specified).
+        exclude_test: true
+        attributes:
+          - {model_name: type, type: String, value: PortLiteral}
+          - {model_name: protocol, type: String, mandatory: true, description: IANA protocol number., example: "6"}
+          - {model_name: port, type: String, description: Port number., example: "443"}
+      - model_name: literals
+        data_path: [destinationPorts]
+        tf_name: destination_port_literals
+        type: Set
+        description: Destination ports (literally specified).
+        exclude_test: true
+        attributes:
+          - {model_name: type, type: String, value: PortLiteral}
+          - {model_name: protocol, type: String, mandatory: true, description: IANA protocol number., example: "6"}
+          - {model_name: port, type: String, description: Port number., example: "443"}
+      - model_name: objects
+        data_path: [vlanTags]
+        tf_name: vlan_tag_objects
+        type: Set
+        description: "VLAN tag objects."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: VlanTag}
+      - model_name: literals
+        data_path: [vlanTags]
+        tf_name: vlan_tag_literals
+        type: Set
+        description: VLAN tags (literally specified).
+        exclude_test: true
+        attributes:
+          - {model_name: type, type: String, value: VlanTagLiteral}
+          - {model_name: startTag, tf_name: start_tag, type: String, id: true, description: Start of the VLAN range., example: "11"}
+          - {model_name: endTag, tf_name: end_tag, type: String, mandatory: true, description: End of the VLAN range., example: "22"}
+      - model_name: objects
+        data_path: [urls]
+        tf_name: url_objects
+        type: Set
+        description: "URL objects and URL groups."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: Url}
+      - model_name: literals
+        data_path: [urls]
+        tf_name: url_literals
+        type: Set
+        description: URLs (literally specified).
+        exclude_test: true
+        attributes:
+          - {model_name: url, type: String, mandatory: true, description: "URL such as https://www.example.com/app", example: "https://www.example.com/app"}
+      - model_name: urlCategoriesWithReputation
+        data_path: [urls]
+        tf_name: url_categories
+        type: Set
+        description: URL categories with reputation.
+        exclude_test: true
+        attributes:
+          - {model_name: id, data_path: [category], type: String, id: true, mandatory: true, description: Id of the URL category., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, data_path: [category], type: String, value: URLCategory}
+          - {model_name: reputation, type: String, description: Reputation applicable to the URL category., enum_values: [ANY_EXCEPT_UNKNOWN, TRUSTED, FAVORABLE, NEUTRAL, QUESTIONABLE, UNTRUSTED, ANY_AND_UNKNOWN, TRUSTED_AND_UNKNOWN, FAVORABLE_AND_UNKNOWN, NEUTRAL_AND_UNKNOWN, QUESTIONABLE_AND_UNKNOWN, UNTRUSTED_AND_UNKNOWN], example: ANY_EXCEPT_UNKNOWN}
+      - model_name: applications
+        data_path: [applications]
+        tf_name: applications
+        type: Set
+        description: "Applications."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 1423}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: Application}
+      - model_name: applicationFilters
+        data_path: [applications]
+        tf_name: application_filters
+        type: Set
+        description: "Predefined application filter objects."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: ApplicationFilter}
+      - model_name: objects
+        data_path: [externalCertificates]
+        tf_name: external_certificates
+        type: Set
+        description: "External certificate objects (server certificates to match)."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: ExternalCertificate}
+      - model_name: objects
+        data_path: [decryptionCerts]
+        tf_name: internal_cas
+        type: Set
+        description: "Internal CA objects used to re-sign (DECRYPT_RESIGN)."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: InternalCA}
+      - model_name: objects
+        data_path: [internalCerts]
+        tf_name: internal_certs
+        type: Set
+        description: "Internal certificate objects (DECRYPT_KNOWN_KEY)."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: InternalCertificate}
+      - model_name: objects
+        data_path: [cipherSuiteLists]
+        tf_name: cipher_suite_lists
+        type: Set
+        description: "Cipher suite list objects."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: CipherSuiteList}
+      - model_name: objects
+        data_path: [issuerDNs]
+        tf_name: issuer_dn_objects
+        type: Set
+        description: "Issuer distinguished name objects."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: DistinguishedName}
+      - model_name: objects
+        data_path: [subjectDNs]
+        tf_name: subject_dn_objects
+        type: Set
+        description: "Subject distinguished name objects."
+        exclude_test: true
+        attributes:
+          - {model_name: id, type: String, id: true, mandatory: true, description: Id of the object., example: 76d24097-41c4-4558-a4d0-a8c07ac08470}
+          - {model_name: type, type: String, mandatory: true, description: Type of the object., example: DistinguishedName}
+      - model_name: literals
+        data_path: [issuerDNs]
+        tf_name: issuer_dn_literals
+        type: Set
+        description: Issuer distinguished names (literally specified).
+        exclude_test: true
+        attributes:
+          - {model_name: type, type: String, value: DistinguishedNameLiteral}
+          - {model_name: value, type: String, id: true, description: Distinguished name such as CN=*.example.com., example: CN=*.example.com}
+      - model_name: literals
+        data_path: [subjectDNs]
+        tf_name: subject_dn_literals
+        type: Set
+        description: Subject distinguished names (literally specified).
+        exclude_test: true
+        attributes:
+          - {model_name: type, type: String, value: DistinguishedNameLiteral}
+          - {model_name: value, type: String, id: true, description: Distinguished name such as CN=*.example.com., example: CN=*.example.com}
+
+test_prerequisites: ""

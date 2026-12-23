@@ -25,6 +25,7 @@ resource "fmc_access_control_policy" "example" {
   default_action_syslog_severity      = "DEBUG"
   default_action_snmp_alert_id        = "76d24097-41c4-4558-a4d0-a8c07ac08470"
   prefilter_policy_id                 = "35e197ca-33a8-11ef-b2d1-d98ae17766e7"
+  decryption_policy_id                = "35e197ca-33a8-11ef-b2d1-d98ae17766e7"
   manage_categories                   = true
   categories = [
     {
@@ -172,6 +173,7 @@ resource "fmc_access_control_policy" "example" {
       ]
       application_filters = [
         {
+          search = "Azure"
           types = [
             {
               id = "WEBAPP"
@@ -226,6 +228,7 @@ resource "fmc_access_control_policy" "example" {
 ### Optional
 
 - `categories` (Attributes List) Ordered list of categories. (see [below for nested schema](#nestedatt--categories))
+- `decryption_policy_id` (String) Id of the Decryption Policy.
 - `default_action_intrusion_policy_id` (String) Id of the Intrusion Policy. Cannot be set when default action is BLOCK, TRUST, NETWORK_DISCOVERY.
 - `default_action_log_connection_begin` (Boolean) Log events at the beginning of the connection.
   - Default value: `false`
@@ -352,6 +355,7 @@ Optional:
 - `business_relevances` (Attributes Set) Set of Application Business Relevance levels. (see [below for nested schema](#nestedatt--rules--application_filters--business_relevances))
 - `categories` (Attributes Set) Set of Application Categories. (see [below for nested schema](#nestedatt--rules--application_filters--categories))
 - `risks` (Attributes Set) Set of Application Risk levels. (see [below for nested schema](#nestedatt--rules--application_filters--risks))
+- `search` (String) Search string of the application filter (matches application names).
 - `tags` (Attributes Set) Set of Application Tags. (see [below for nested schema](#nestedatt--rules--application_filters--tags))
 - `types` (Attributes Set) Set of Application Types. (see [below for nested schema](#nestedatt--rules--application_filters--types))
 

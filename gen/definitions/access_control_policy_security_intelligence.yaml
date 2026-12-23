@@ -1,0 +1,248 @@
+---
+name: Access Control Policy Security Intelligence
+rest_endpoint: /api/fmc_config/v1/domain/{DOMAIN_UUID}/policy/accesspolicies/%v/securityintelligencepolicies
+doc_category: Policies
+no_data_source: true
+res_description: This resource manages Access Control Policy Security Intelligence Settings.
+put_create: true
+retrieve_id: true
+put_delete: true
+adjust_body: true
+attributes:
+  - model_name: access_control_policy_id
+    type: String
+    description: Id of the Access Control Policy.
+    reference: true
+    example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+    test_value: fmc_access_control_policy.test.id
+  - model_name: type
+    type: String
+    description: Type of the object; this value is always 'SecurityIntelligencePolicy'.
+    computed: true
+  - model_name: allowlist
+    data_path: [networks]
+    tf_name: networks_allowlist
+    type: Set
+    description: Do-not-block lists for networks.
+    attributes:
+      - model_name: id
+        data_path: [network]
+        type: String
+        description: Id of the Security Intelligence network list object.
+        id: true
+        mandatory: true
+        example: d8eea83e-6167-11e1-a154-589de99bfdf1
+      - model_name: type
+        data_path: [network]
+        type: String
+        description: Type of the object, e.g. one of SINetworkList, SINetworkFeed, Network, Host, Range, NetworkGroup.
+        mandatory: true
+        example: SINetworkList
+  - model_name: blocklist
+    data_path: [networks]
+    tf_name: networks_blocklist
+    type: Set
+    description: Block lists for networks.
+    exclude_test: true
+    attributes:
+      - model_name: id
+        data_path: [network]
+        type: String
+        description: Id of the Security Intelligence network list object.
+        id: true
+        mandatory: true
+        example: 12345678-1234-1234-1234-123456789012
+      - model_name: type
+        data_path: [network]
+        type: String
+        description: Type of the object, e.g. one of SINetworkList, SINetworkFeed, Network, Host, Range, NetworkGroup.
+        mandatory: true
+        example: SINetworkList
+  - model_name: enableLogging
+    data_path: [networks, blocklistLogging]
+    tf_name: networks_blocklist_logging_enabled
+    type: Bool
+    description: Log connections that match the blocklist.
+    example: true
+    exclude_test: true
+  - model_name: sendLogsToEventViewer
+    data_path: [networks, blocklistLogging]
+    tf_name: networks_blocklist_logging_send_to_event_viewer
+    type: Bool
+    description: Send blocklist events to the Event Viewer.
+    example: true
+    exclude_test: true
+  - model_name: sendLogsToSyslogServer
+    data_path: [networks, blocklistLogging]
+    tf_name: networks_blocklist_logging_send_to_syslog
+    type: Bool
+    description: Send blocklist events to a syslog server.
+    example: true
+    exclude_test: true
+  - model_name: overrideSeverity
+    data_path: [networks, blocklistLogging]
+    tf_name: networks_blocklist_logging_syslog_severity
+    type: String
+    description: Syslog severity for blocklist events.
+    enum_values: [ALERT, CRIT, DEBUG, EMERG, ERR, INFO, NOTICE, WARNING]
+    example: ALERT
+    exclude_test: true
+  - model_name: id
+    data_path: [networks, blocklistLogging, overrideSyslogServer]
+    tf_name: networks_blocklist_logging_syslog_alert_id
+    type: String
+    description: Id of the syslog alert that overrides the default syslog server.
+    example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+    exclude_test: true
+  - model_name: id
+    data_path: [networks, blocklistLogging, snmpTrap]
+    tf_name: networks_blocklist_logging_snmp_alert_id
+    type: String
+    description: Id of the SNMP alert for blocklist events.
+    example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+    exclude_test: true
+  - model_name: allowlist
+    data_path: [urls]
+    tf_name: urls_allowlist
+    type: Set
+    description: Do-not-block lists for urls.
+    attributes:
+      - model_name: id
+        data_path: [url]
+        type: String
+        description: Id of the Security Intelligence URL list object.
+        id: true
+        mandatory: true
+        example: 5915d129-0d33-4e9c-969a-eab3cde32156
+      - model_name: type
+        data_path: [url]
+        type: String
+        description: Type of the object, e.g. one of SIURLList, SIURLFeed, Url, UrlGroup.
+        mandatory: true
+        example: SIURLList
+  - model_name: blocklist
+    data_path: [urls]
+    tf_name: urls_blocklist
+    type: Set
+    description: Block lists for urls.
+    exclude_test: true
+    attributes:
+      - model_name: id
+        data_path: [url]
+        type: String
+        description: Id of the Security Intelligence URL list object.
+        id: true
+        mandatory: true
+        example: 12345678-1234-1234-1234-123456789012
+      - model_name: type
+        data_path: [url]
+        type: String
+        description: Type of the object, e.g. one of SIURLList, SIURLFeed, Url, UrlGroup.
+        mandatory: true
+        example: SIURLList
+  - model_name: enableLogging
+    data_path: [urls, blocklistLogging]
+    tf_name: urls_blocklist_logging_enabled
+    type: Bool
+    description: Log connections that match the blocklist.
+    example: true
+    exclude_test: true
+  - model_name: sendLogsToEventViewer
+    data_path: [urls, blocklistLogging]
+    tf_name: urls_blocklist_logging_send_to_event_viewer
+    type: Bool
+    description: Send blocklist events to the Event Viewer.
+    example: true
+    exclude_test: true
+  - model_name: sendLogsToSyslogServer
+    data_path: [urls, blocklistLogging]
+    tf_name: urls_blocklist_logging_send_to_syslog
+    type: Bool
+    description: Send blocklist events to a syslog server.
+    example: true
+    exclude_test: true
+  - model_name: overrideSeverity
+    data_path: [urls, blocklistLogging]
+    tf_name: urls_blocklist_logging_syslog_severity
+    type: String
+    description: Syslog severity for blocklist events.
+    enum_values: [ALERT, CRIT, DEBUG, EMERG, ERR, INFO, NOTICE, WARNING]
+    example: ALERT
+    exclude_test: true
+  - model_name: id
+    data_path: [urls, blocklistLogging, overrideSyslogServer]
+    tf_name: urls_blocklist_logging_syslog_alert_id
+    type: String
+    description: Id of the syslog alert that overrides the default syslog server.
+    example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+    exclude_test: true
+  - model_name: id
+    data_path: [urls, blocklistLogging, snmpTrap]
+    tf_name: urls_blocklist_logging_snmp_alert_id
+    type: String
+    description: Id of the SNMP alert for blocklist events.
+    example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+    exclude_test: true
+  - model_name: id
+    data_path: [dnsPolicy]
+    tf_name: dns_policy_id
+    type: String
+    description: Id of the DNS policy used for Security Intelligence.
+    example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+    exclude_test: true
+  - model_name: enableLogging
+    data_path: [dnsPolicy, blocklistLogging]
+    tf_name: dns_blocklist_logging_enabled
+    type: Bool
+    description: Log connections that match the blocklist.
+    example: true
+    exclude_test: true
+  - model_name: sendLogsToEventViewer
+    data_path: [dnsPolicy, blocklistLogging]
+    tf_name: dns_blocklist_logging_send_to_event_viewer
+    type: Bool
+    description: Send blocklist events to the Event Viewer.
+    example: true
+    exclude_test: true
+  - model_name: sendLogsToSyslogServer
+    data_path: [dnsPolicy, blocklistLogging]
+    tf_name: dns_blocklist_logging_send_to_syslog
+    type: Bool
+    description: Send blocklist events to a syslog server.
+    example: true
+    exclude_test: true
+  - model_name: overrideSeverity
+    data_path: [dnsPolicy, blocklistLogging]
+    tf_name: dns_blocklist_logging_syslog_severity
+    type: String
+    description: Syslog severity for blocklist events.
+    enum_values: [ALERT, CRIT, DEBUG, EMERG, ERR, INFO, NOTICE, WARNING]
+    example: ALERT
+    exclude_test: true
+  - model_name: id
+    data_path: [dnsPolicy, blocklistLogging, overrideSyslogServer]
+    tf_name: dns_blocklist_logging_syslog_alert_id
+    type: String
+    description: Id of the syslog alert that overrides the default syslog server.
+    example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+    exclude_test: true
+  - model_name: id
+    data_path: [dnsPolicy, blocklistLogging, snmpTrap]
+    tf_name: dns_blocklist_logging_snmp_alert_id
+    type: String
+    description: Id of the SNMP alert for blocklist events.
+    example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+    exclude_test: true
+  - model_name: id
+    data_path: [umbrellaDNSPolicy]
+    tf_name: umbrella_dns_policy_id
+    type: String
+    description: Id of the Umbrella DNS policy.
+    example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+    exclude_test: true
+
+test_prerequisites: |-
+  resource "fmc_access_control_policy" "test" {
+    name           = "acp_security_intelligence"
+    default_action = "BLOCK"
+  }

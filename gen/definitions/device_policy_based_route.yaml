@@ -1,0 +1,186 @@
+---
+name: Device Policy Based Route
+rest_endpoint: /api/fmc_config/v1/domain/{DOMAIN_UUID}/devices/devicerecords/%v/routing/policybasedroutes
+rest_endpoint_vrf: /api/fmc_config/v1/domain/{DOMAIN_UUID}/devices/devicerecords/%v/routing/virtualrouters/%v/policybasedroutes
+doc_category: Devices
+res_description: This resource manages a Policy Based Route (PBR) of a device.
+test_tags: [TF_VAR_device_id, TF_VAR_interface_name]
+attributes:
+  - tf_name: device_id
+    type: String
+    reference: true
+    description: Id of the parent device.
+    example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+    test_value: fmc_device_physical_interface.test.device_id
+  - model_name: type
+    type: String
+    computed: true
+    description: Type of the object; this value is always 'PolicyBasedRoutes'.
+  - model_name: name
+    type: String
+    description: Name of the Policy Based Route. The FMC does not require one.
+    example: my_pbr
+    exclude_test: true
+  - model_name: description
+    type: String
+    description: Description of the Policy Based Route.
+    example: My PBR
+    exclude_test: true
+  - model_name: ingressInterfaces
+    tf_name: ingress_interfaces
+    type: Set
+    mandatory: true
+    description: Interfaces (or security zones' member interfaces) on which the policy is applied.
+    attributes:
+      - model_name: id
+        type: String
+        id: true
+        mandatory: true
+        description: Id of the interface.
+        example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+        test_value: fmc_device_physical_interface.test.id
+      - model_name: type
+        type: String
+        description: Type of the interface.
+        exclude_example: true
+        exclude_test: true
+      - model_name: name
+        type: String
+        description: Name of the interface.
+        exclude_example: true
+        exclude_test: true
+  - model_name: forwardingActions
+    tf_name: forwarding_actions
+    type: List
+    mandatory: true
+    description: Ordered forwarding rules; the first matching extended ACL wins.
+    attributes:
+      - model_name: id
+        data_path: [matchCriteria]   # nested object {id,type,name}: only the id is configurable
+        tf_name: match_criteria_id
+        type: String
+        id: true
+        mandatory: true
+        description: Id of the extended access list that selects the traffic.
+        example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+        test_value: fmc_extended_access_list.test.id
+      - model_name: forwardingActionType
+        tf_name: forwarding_action_type
+        type: String
+        mandatory: true
+        enum_values:
+          - SET_EGRESS_INTF_BY_PRIORITY
+          - SET_EGRESS_INTF_BY_ORDER
+          - SET_NEXT_HOP
+          - SET_EGRESS_INTF_BY_MOS
+          - SET_EGRESS_INTF_BY_JITTER
+          - SET_EGRESS_INTF_BY_RTT
+          - SET_EGRESS_INTF_BY_LOST_PKTS
+        description: How the egress is chosen.
+        example: SET_EGRESS_INTF_BY_PRIORITY
+      - model_name: egressInterfaces
+        tf_name: egress_interfaces
+        type: Set
+        description: Egress interfaces (by priority or order).
+        attributes:
+          - model_name: id
+            type: String
+            id: true
+            mandatory: true
+            description: Id of the interface.
+            example: 76d24097-41c4-4558-a4d0-a8c07ac08470
+          - model_name: type
+            type: String
+            description: Type of the interface.
+            exclude_example: true
+            exclude_test: true
+      - model_name: defaultInterface
+        tf_name: default_interface
+        type: Bool
+        description: Use the default interface for forwarding. The FMC only keeps this with `SET_NEXT_HOP`, for the egress interface types it is dropped and Terraform shows a permanent difference.
+        exclude_example: true
+        exclude_test: true
+      - model_name: fragmentForIpv4
+        tf_name: fragment_for_ipv4
+        type: String
+        enum_values: [None, "Yes", "No"]
+        description: Fragment handling for IPv4.
+        exclude_example: true
+        exclude_test: true
+      - model_name: nextHopIPv4Addresses
+        tf_name: next_hop_ipv4_addresses
+        type: List
+        element_type: String
+        description: IPv4 next hops.
+        exclude_example: true
+        exclude_test: true
+      - model_name: nextHopIPv4Default
+        tf_name: next_hop_ipv4_default
+        type: List
+        element_type: String
+        description: IPv4 default next hops.
+        exclude_example: true
+        exclude_test: true
+      - model_name: nextHopIPv4Recursive
+        tf_name: next_hop_ipv4_recursive
+        type: String
+        description: IPv4 recursive next hop. The FMC requires at least one of the next hop addresses or a peer address in the same forwarding action.
+        exclude_example: true
+        exclude_test: true
+      - model_name: nextHopIPv4PeerAddress
+        tf_name: next_hop_ipv4_peer_address
+        type: Bool
+        description: Use the peer address as IPv4 next hop.
+        exclude_example: true
+        exclude_test: true
+      - model_name: nextHopIPv6Addresses
+        tf_name: next_hop_ipv6_addresses
+        type: List
+        element_type: String
+        description: IPv6 next hops.
+        exclude_example: true
+        exclude_test: true
+      - model_name: nextHopIPv6Default
+        tf_name: next_hop_ipv6_default
+        type: List
+        element_type: String
+        description: IPv6 default next hops.
+        exclude_example: true
+        exclude_test: true
+      - model_name: nextHopIPv6Recursive
+        tf_name: next_hop_ipv6_recursive
+        type: String
+        description: IPv6 recursive next hop.
+        exclude_example: true
+        exclude_test: true
+      - model_name: nextHopIPv6PeerAddress
+        tf_name: next_hop_ipv6_peer_address
+        type: Bool
+        description: Use the peer address as IPv6 next hop.
+        exclude_example: true
+        exclude_test: true
+      - model_name: ipv4VerifyAvailability
+        tf_name: ipv4_verify_availability
+        type: List
+        description: Next hop availability checks (sequence, IP, SLA track id).
+        exclude_example: true
+        exclude_test: true
+        attributes:
+          - {model_name: sequence, type: Int64, mandatory: true, description: Sequence number., exclude_example: true, exclude_test: true}
+          - {model_name: ip, type: String, mandatory: true, description: Next hop IPv4 address., exclude_example: true, exclude_test: true}
+          - {model_name: track, type: Int64, description: SLA track id., exclude_example: true, exclude_test: true}
+test_prerequisites: |-
+  variable "device_id" { default = null } // tests will set $TF_VAR_device_id
+  variable "interface_name" { default = null } // tests will set $TF_VAR_interface_name
+
+  resource "fmc_device_physical_interface" "test" {
+    device_id    = var.device_id
+    name         = var.interface_name
+    logical_name = "pbr-test"
+    mode         = "NONE"
+  }
+
+  resource "fmc_extended_access_list" "test" {
+    name = "pbr_acl_test"
+    entries = [{ action = "PERMIT", logging = "DISABLED" }]
+  }

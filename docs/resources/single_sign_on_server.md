@@ -50,7 +50,7 @@ resource "fmc_single_sign_on_server" "example" {
 - `request_signature_type` (String) Encryption algorithm to sign the SAML single sign-on requests.
   - Choices: `NO_SIGNATURE`, `RSA-SHA1`, `RSA-SHA256`, `RSA-SHA384`, `RSA-SHA512`
 - `request_timeout` (Number) Specify the SAML assertion validity duration (in seconds) for the users to complete the single sign-on request.
-  - Range: `1`-`7200`
+  - Range: `0`-`7200`
   - Default value: `300`
 - `service_provider_certificate_id` (String) Id of the certificate, which will be used to sign the requests and build circle of trust with IdP.
 

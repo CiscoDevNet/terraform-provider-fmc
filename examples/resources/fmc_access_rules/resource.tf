@@ -141,6 +141,7 @@ resource "fmc_access_rules" "example" {
       ]
       application_filters = [
         {
+          search = "Azure"
           types = [
             {
               id = "WEBAPP"

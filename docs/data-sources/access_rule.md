@@ -93,6 +93,7 @@ Read-Only:
 - `business_relevances` (Attributes Set) Set of Application Business Relevance levels. (see [below for nested schema](#nestedatt--application_filters--business_relevances))
 - `categories` (Attributes Set) Set of Application Categories. (see [below for nested schema](#nestedatt--application_filters--categories))
 - `risks` (Attributes Set) Set of Application Risk levels. (see [below for nested schema](#nestedatt--application_filters--risks))
+- `search` (String) Search string of the application filter (matches application names).
 - `tags` (Attributes Set) Set of Application Tags. (see [below for nested schema](#nestedatt--application_filters--tags))
 - `types` (Attributes Set) Set of Application Types. (see [below for nested schema](#nestedatt--application_filters--types))
 - `user_objects` (Attributes Set) User objects. (see [below for nested schema](#nestedatt--application_filters--user_objects))

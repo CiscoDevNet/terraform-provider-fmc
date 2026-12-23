@@ -116,6 +116,13 @@ attributes:
     description: Id of the Prefilter Policy.
     example: 35e197ca-33a8-11ef-b2d1-d98ae17766e7
     test_value: fmc_prefilter_policy.test.id
+  - model_name: id
+    data_path: [decryptionPolicySetting]
+    tf_name: decryption_policy_id
+    type: String
+    description: Id of the Decryption Policy.
+    example: 35e197ca-33a8-11ef-b2d1-d98ae17766e7
+    exclude_test: true
   # - model_name: id
   #   data_path: [identityPolicySetting]
   #   tf_name: identity_policy_id
@@ -765,6 +772,10 @@ attributes:
         description: List of Application Filtering conditions.
         ordered_list: true
         attributes:
+        - model_name: search
+          type: String
+          description: Search string of the application filter (matches application names).
+          example: "Azure"
         - model_name: applicationTypes
           tf_name: types
           type: Set

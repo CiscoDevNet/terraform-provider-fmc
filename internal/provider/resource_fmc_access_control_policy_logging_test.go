@@ -34,6 +34,7 @@ func TestAccFmcAccessControlPolicyLogging(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttrSet("fmc_access_control_policy_logging.test", "type"))
 	checks = append(checks, resource.TestCheckResourceAttr("fmc_access_control_policy_logging.test", "syslog_use_platform_settings", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("fmc_access_control_policy_logging.test", "syslog_platform_settings_severity", "CRIT"))
+	checks = append(checks, resource.TestCheckResourceAttr("fmc_access_control_policy_logging.test", "send_to_splunk", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("fmc_access_control_policy_logging.test", "ips_events_send_syslog", "true"))
 	checks = append(checks, resource.TestCheckResourceAttr("fmc_access_control_policy_logging.test", "ips_events_syslog_severity", "ERR"))
 	checks = append(checks, resource.TestCheckResourceAttr("fmc_access_control_policy_logging.test", "file_and_malware_events_send_syslog", "true"))
@@ -89,6 +90,7 @@ func testAccFmcAccessControlPolicyLoggingConfig_all() string {
 	config += `	access_control_policy_id = fmc_access_control_policy.test.id` + "\n"
 	config += `	syslog_use_platform_settings = true` + "\n"
 	config += `	syslog_platform_settings_severity = "CRIT"` + "\n"
+	config += `	send_to_splunk = true` + "\n"
 	config += `	ips_events_send_syslog = true` + "\n"
 	config += `	ips_events_syslog_severity = "ERR"` + "\n"
 	config += `	file_and_malware_events_send_syslog = true` + "\n"

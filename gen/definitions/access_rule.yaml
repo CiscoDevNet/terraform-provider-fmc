@@ -598,6 +598,10 @@ attributes:
     description: List of Application Filtering conditions.
     ordered_list: true
     attributes:
+    - model_name: search
+      type: String
+      description: Search string of the application filter (matches application names).
+      example: "Azure"
     - model_name: applicationTypes
       tf_name: types
       type: Set
