@@ -13,7 +13,7 @@ require (
 	github.com/hashicorp/terraform-plugin-testing v1.16.0
 	github.com/netascode/go-fmc v0.4.1
 	github.com/tidwall/gjson v1.21.3
-	github.com/tidwall/sjson v1.2.12
+	github.com/tidwall/sjson v1.2.13
 	golang.org/x/crypto v0.62.0
 	golang.org/x/tools v0.54.0
 	gopkg.in/yaml.v3 v3.0.1
